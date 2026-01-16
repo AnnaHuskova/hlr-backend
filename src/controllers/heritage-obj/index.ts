@@ -1,1 +1,0 @@
-export { getHeritageObj } from "./getHeritageObj";

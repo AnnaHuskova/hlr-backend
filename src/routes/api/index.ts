@@ -1,5 +1,7 @@
-import herirageObjRouters from "./heritageObjRoutes";
+import heritageObjRoutes from "./heritageObjRoutes";
+import excursionRouteRoutes from "./excursionRouteRoutes";
 
 export default {
-  herirageObjRouters,
+  heritageObjRoutes,
+  excursionRouteRoutes,
 };

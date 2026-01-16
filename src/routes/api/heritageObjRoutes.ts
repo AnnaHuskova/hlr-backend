@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getHeritageObj } from "../../controllers/heritage-obj";
+import { getHeritageObj } from "../../controllers";
 
 const router = Router();
 

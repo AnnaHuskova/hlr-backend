@@ -3,6 +3,7 @@ import cors from "cors";
 import createError from "./src/helpers/errors";
 import routes from "./src/routes/api";
 
+
 const app = express();
 const logFormat = app.get("env") === "development" ? "dev" : "short";
 
@@ -20,7 +21,10 @@ app.use(express.json());
 app.use(express.static("public"));
 
 //List of valid REST api routes
-app.use("/api/heritage-obj", routes.herirageObjRouters);
+app.use("/api/heritage-obj", routes.heritageObjRoutes);
+app.use("/api/excursion-routes", routes.excursionRouteRoutes);
+
+
 
 // Route to simulate a 500 error for testing
 app.get('/api/error-route', (req: express.Request, res: express.Response, next: express.NextFunction) => {
