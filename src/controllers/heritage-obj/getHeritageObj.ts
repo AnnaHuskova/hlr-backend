@@ -6,28 +6,29 @@ export const getHeritageObj = async (req: Request, res: Response) => {
     const { cityId } = req.query;
 
     const filter: any = {};
-    if (cityId) filter["properties.cityId"] = cityId;
+    if (cityId) {
+      filter["properties.cityId"] = cityId;
+    }
 
-    const features = await HeritageObj.find(filter).lean();
+    const docs = await HeritageObj.find(filter).lean();
+    
+    const features = docs.map((doc) => ({
+      type: "Feature",
+   
+      properties: {
+        ...doc.properties,
+        mongoId: doc._id.toString(),  
+      },
 
-    const filteredFeatures = features.filter(
-      (f) =>
-        f.properties &&
-        (
-          f.properties.historicalValue !== null ||
-          f.properties.heritageLevel !== null ||
-          f.properties.isProposed !== null ||
-          f.properties.isHeritage !== null ||
-          f.properties.objType !== null
-        )
-    );
+      geometry: doc.geometry,
+    }));
 
-    res.status(200).json({
+    res.json({
       type: "FeatureCollection",
-      features: filteredFeatures,
+      features,
     });
-  } catch (error) {
-    console.error("getHeritageObj error:", error);
-    res.status(500).json({ message: "Failed to fetch heritage objects" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error loading heritage objects" });
   }
 };
