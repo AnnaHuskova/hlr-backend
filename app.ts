@@ -8,10 +8,21 @@ const app = express();
 const logFormat = app.get("env") === "development" ? "dev" : "short";
 
 // CORS Configuration
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://annahuskova.github.io",
+];
+
 const corsOptions: cors.CorsOptions = {
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000', // Replace with your frontend URL
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS blocked for origin: ${origin}`));
+    }
+  },
   optionsSuccessStatus: 200,
-  credentials: true, // Allows sending cookies and authentication headers
+  credentials: true,
 };
 
 // Use CORS globally
